@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROUTE 66 – LAS VEGAS A SANTA MONICA</title>
+
+<style>
+/* ------------------ BASE ------------------ */
+:root {
+  --bg: #0a0c10;
+  --card: rgba(255,255,255,0.08);
+  --card-border: rgba(255,255,255,0.18);
+  --accent: #ffd257;
+  --accent-soft: rgba(255,210,87,0.22);
+  --text-main: #f5f5f5;
+  --text-soft: #b9b9b9;
+  --radius: 20px;
+  --shadow: 0 28px 60px rgba(0,0,0,0.55);
+  --blur: blur(22px);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 26px;
+  background: linear-gradient(145deg, #0f141d 0%, #0a0c10 60%);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------ HEADER ------------------ */
+header {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+h1 {
+  font-size: 1.9rem;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+h2 {
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  color: var(--text-soft);
+}
+
+/* ------------------ TABS ------------------ */
+.tabs {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 26px;
+  margin-bottom: 20px;
+  background: rgba(255,255,255,0.05);
+  border-radius: var(--radius);
+  padding: 6px;
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--card-border);
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 12px 0;
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.tab.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+/* ------------------ CONTENT ------------------ */
+.content {
+  display: none;
+  animation: fadeIn 0.6s ease;
+}
+
+.content.active {
+  display: block;
+}
+
+/* ------------------ DAY CARDS ------------------ */
+.day {
+  margin-top: 26px;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--shadow);
+  transition: transform 0.35s ease, background 0.35s ease;
+}
+
+.day:hover {
+  transform: translateY(-4px);
+  background: rgba(255,255,255,0.10);
+}
+
+.day-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.day-title h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+
+.day-title span {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  letter-spacing: 0.14em;
+  margin-top: 4px;
+}
+
+/* ------------------ SECTIONS ------------------ */
+.section {
+  margin-top: 18px;
+  font-size: 0.88rem;
+}
+
+.section-title {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--text-soft);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+/* ------------------ ROUTE TITLE WITH BUTTON ------------------ */
+.route-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.route-btn,
+.route-btn-dual {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 1.35rem;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 12px;
+  transition: 0.2s ease;
+}
+
+.route-btn:hover,
+.route-btn-dual:hover {
+  opacity: 0.7;
+}
+
+.route-btn:active,
+.route-btn-dual:active {
+  transform: scale(0.88);
+}
+
+.route-btn-group {
+  display: flex;
+  gap: 14px;
+}
+
+/* ------------------ LIST ITEM ROW ------------------ */
+.list-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ------------------ INFO ICON BUTTON ------------------ */
+.history-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 12px;
+  transition: 0.2s ease;
+}
+
+.history-btn:hover {
+  opacity: 0.7;
+}
+
+.history-btn:active {
+  transform: scale(0.88);
+}
+
+/* ------------------ HISTORY BOX ------------------ */
+.history-box {
+  display: none;
+  margin-top: 12px;
+  padding: 18px 16px;
+  border-radius: var(--radius);
+  background: rgba(5, 7, 10, 0.82);
+  border: 1px solid rgba(255,255,255,0.12);
+  font-size: 0.84rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+  animation: fadeIn 0.35s ease;
+}
+
+.history-box.visible {
+  display: block;
+}
+
+.history-section-title {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.history-section-text {
+  margin: 0 0 10px 0;
+}
+
+.history-separator {
+  height: 1px;
+  width: 100%;
+  margin: 10px 0 12px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.0),
+    rgba(255,255,255,0.22),
+    rgba(255,255,255,0.0)
+  );
+  opacity: 0.7;
+}
+
+/* ------------------ ROUTE OPTIONS PANEL ------------------ */
+.route-options {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20,20,20,0.92);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 18px 22px;
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+  display: none;
+  z-index: 9999;
+}
+
+.route-options button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.btn-google {
+  background: #4285F4;
+  color: white;
+}
+
+.btn-apple {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* ------------------ ANIMATIONS ------------------ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ------------------ FOOTER ------------------ */
+footer {
+  margin-top: 34px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-soft);
+  letter-spacing: 0.14em;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ROUTE 66</h1>
+  <h2>LAS VEGAS → SANTA MONICA</h2>
+</header>
+
+<div class="tabs">
+  <div class="tab active" data-tab="dia1">Dia 1</div>
+  <div class="tab" data-tab="dia2">Dia 2</div>
+  <div class="tab" data-tab="dia3">Dia 3</div>
+  <div class="tab" data-tab="dia4">Dia 4</div>
+  <div class="tab" data-tab="dia5">Dia 5</div>
+</div>
+
+<!-- ------------------ CONTENT ------------------ -->
+<!-- ===================== DIA 1 ===================== -->
+<div class="content active" id="dia1">
+  <div class="day">
+    <div class="day-title">
+      <h3>DIA 1</h3>
+      <span>LAS VEGAS → KINGMAN • 270 KM</span>
+    </div>
+
+    <!-- ROTA + BOTÃO 🧭 -->
+    <div class="section">
+      <div class="section-title route-title">
+        <span>Rota</span>
+        <button class="route-btn"
+          onclick="showRouteOptions(
+            'Las Vegas',
+            'Kingman',
+            ['Hoover Dam']
+          )">🧭</button>
+      </div>
+
+      <ul>
+        <li class="list-item-row">
+          <b>Partida de Las Vegas</b>
+          <button class="history-btn" data-target="lasvegas">ℹ️</button>
+        </li>
+        <div class="history-box" id="lasvegas">
+          <div class="history-section-title">CIDADE</div>
+          <p class="history-section-text">
+            Las Vegas começou como um entreposto ferroviário no início do século XX.
+            Cresceu rapidamente após a legalização do jogo em 1931 e tornou-se o
+            epicentro do entretenimento americano.
+          </p>
+        </div>
+
+        <li class="list-item-row">
+          <b>Paragem em Hoover Dam</b>
+          <button class="history-btn" data-target="hoover">ℹ️</button>
+        </li>
+        <div class="history-box" id="hoover">
+          <div class="history-section-title">LOCAL</div>
+          <p class="history-section-text">
+            A Hoover Dam, concluída em 1936, foi uma das maiores obras de engenharia
+            dos EUA e desempenhou papel crucial no desenvolvimento do Oeste americano.
+          </p>
+        </div>
+      </ul>
+    </div>
+
+    <!-- PERNOITA -->
+    <div class="section">
+      <div class="section-title">Pernoita</div>
+      <ul>
+        <li class="list-item-row">
+          <b>Motel El Trovatore – Kingman</b>
+          <button class="history-btn" data-target="kingman">ℹ️</button>
+        </li>
+        <div class="history-box" id="kingman">
+          <div class="history-section-title">CIDADE</div>
+          <p class="history-section-text">
+            Kingman é um dos pilares da Route 66 no Arizona, com raízes ferroviárias
+            e forte ligação à história da Mother Road.
+          </p>
+        </div>
+      </ul>
+    </div>
+
+    <!-- JANTAR -->
+    <div class="section">
+      <div class="section-title">Jantar</div>
+      <ul>
+        <li class="list-item-row">
+          <b>Mr. D’z Route 66 Diner</b>
+          <button class="history-btn" data-target="mrdz">ℹ️</button>
+        </li>
+        <div class="history-box" id="mrdz">
+          <div class="history-section-title">RESTAURANTE</div>
+          <p class="history-section-text">
+            Diner retro dos anos 50, famoso pelos hambúrgueres, batidos e ambiente
+            nostálgico da Route 66.
+          </p>
+        </div>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== DIA 2 ===================== -->
+<div class="content" id="dia2">
+  <div class="day">
+    <div class="day-title">
+      <h3>DIA 2</h3>
+      <span>KINGMAN → WILLIAMS • 175 KM</span>
+    </div>
+
+    <!-- ROTA + BOTÃO 🧭 -->
+    <div class="section">
+      <div class="section-title route-title">
+        <span>Rota</span>
+        <button class="route-btn"
+          onclick="showRouteOptions(
+            'Kingman',
+            'Williams',
+            ['Hackberry General Store', 'Seligman']
+          )">🧭</button>
+      </div>
+
+      <ul>
+        <li class="list-item-row">
+          <b>Hackberry General Store</b>
+          <button class="history-btn" data-target="hackberry">ℹ️</button>
+        </li>
+        <div class="history-box" id="hackberry">
+          <div class="history-section-title">LOCAL</div>
+          <p class="history-section-text">
+            Um dos locais mais fotogénicos da Route 66, repleto de carros clássicos,
+            bombas antigas e memorabilia.
+          </p>
+        </div>
+
+        <li class="list-item-row">
+          <b>Seligman</b>
+          <button class="history-btn" data-target="seligman">ℹ️</button>
+        </li>
+        <div class="history-box" id="seligman">
+          <div class="history-section-title">CIDADE</div>
+          <p class="history-section-text">
+            Berço do renascimento da Route 66 graças ao barbeiro Angel Delgadillo,
+            que lutou pela preservação da estrada.
+          </p>
+        </div>
+      </ul>
+    </div>
+
+    <!-- PERNOITA -->
+    <div class="section">
+      <div class="section-title">Pernoita</div>
+      <ul>
+        <li class="list-item-row">
+          <b>Route 66 Inn – Williams</b>
+          <button class="history-btn" data-target="williams">ℹ️</button>
+        </li>
+        <div class="history-box" id="williams">
+          <div class="history-section-title">CIDADE</div>
+          <p class="history-section-text">
+            Última cidade da Route 66 a ser contornada pela I‑40, preserva néons,
+            diners e ambiente clássico dos anos 50.
+          </p>
+        </div>
+      </ul>
+    </div>
+
+    <!-- JANTAR -->
+    <div class="section">
+      <div class="section-title">Jantar</div>
+      <ul>
+        <li class="list-item-row">
+          <b>Cruiser’s Café 66</b>
+          <button class="history-btn" data-target="cruisers">ℹ️</button>
+        </li>
+        <div class="history-box" id="cruisers">
+          <div class="history-section-title">RESTAURANTE</div>
+          <p class="history-section-text">
+            Restaurante icónico com música ao vivo e decoração retro inspirada nos
+            anos 50 e 60.
+          </p>
+        </div>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== DIA 3 ===================== -->
+<div class="content" id="dia3">
+  <div class="day">
+    <div class="day-title">
+      <h3>DIA 3</h3>
+      <span>GRAND CANYON • 100 KM</span>
+    </div>
+
+    <!-- ROTA + DOIS BOTÕES 🧭🧭 (IDA + REGRESSO) -->
+    <div class="section">
+      <div class="section-title route-title">
+        <span>Rota</span>
+
+        <div class="route-btn-group">
+          <!-- IDA -->
+          <button class="route-btn-dual"
+            onclick="showRouteOptions(
+              'Williams',
+              'Grand Canyon Visitor Center',
+              []
+            )">🧭</button>
+
+          <!-- REGRESSO -->
+          <button class="route-btn-dual"
+            onclick="showRouteOptions(
+              'Grand Canyon Visitor Center',
+              'Williams',
+              []
+            )">🧭</button>
+        </div>
+      </div>
+
+      <ul>
+        <li class="list-item-row">
+          <b>South Rim – Grand Canyon</b>
+          <button class="history-btn" data-target="grandcanyon">ℹ️</button>
+        </li>
+        <div class="history-box" id="grandcanyon">
+          <div class="history-section-title">LOCAL</div>
+          <p class="history-section-text">
+            Uma das maravilhas naturais do mundo, esculpida ao longo de milhões de
+            anos pela erosão do Rio Colorado.
+          </p>
+        </div>
+
+        <li>Explorar miradouros e trilhos.</li>
+        <li>Regresso a Williams.</li>
+      </ul>
+    </div>
+
+    <!-- PERNOITA -->
+    <div class="section">
+      <div class="section-title">Pernoita</div>
+      <ul>
+        <li><b>Route 66 Inn – Williams</b></li>
+      </ul>
+    </div>
+
+    <!-- JANTAR -->
+    <div class="section">
+      <div class="section-title">Jantar</div>
+      <ul>
+        <li>Jantar livre.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+<!-- ===================== DIA 4 ===================== -->
+<div class="content" id="dia4">
+  <div class="day">
+    <div class="day-title">
+      <h3>DIA 4</h3>
+      <span>WILLIAMS → BARSTOW • 370 KM</span>
+    </div>
+
+    <!-- ROTA + BOTÃO 🧭 -->
+    <div class="section">
+      <div class="section-title route-title">
+        <span>Rota</span>
+        <button class="route-btn"
+          onclick="showRouteOptions(
+            'Williams',
+            'Barstow',
+            ['Oatman', 'Amboy Roys Motel and Cafe']
+          )">🧭</button>
+      </div>
+
+      <ul>
+        <li class="list-item-row">
+          <b>Oatman</b>
+          <button class="history-btn" data-target="oatman">ℹ️</button>
+        </li>
+        <div class="history-box" id="oatman">
+          <div class="history-section-title">CIDADE</div>
+          <p class="history-section-text">
+            Oatman começou como uma cidade mineira de ouro no início do século XX.
+            Hoje é famosa pelos burros selvagens que circulam livremente.
+          </p>
+
+          <div class="history-separator"></div>
+
+          <div class="history-section-title">LOCAL</div>
+          <p class="history-section-text">
+            Mantém fachadas de madeira, saloons e recriações de duelos ao estilo faroeste.
+          </p>
+        </div>
+
+        <li class="list-item-row">
+          <b>Amboy</b>
+          <button class="history-btn" data-target="amboy">ℹ️</button>
+        </li>
+        <div class="history-box" id="amboy">
+          <div class="history-section-title">LOCAL</div>
+          <p class="history-section-text">
+            Amboy é uma pequena comunidade no deserto do Mojave, famosa pelo Roys Motel and Cafe.
+          </p>
+
+          <div class="history-separator"></div>
+
+          <div class="history-section-title">CIDADE</div>
+          <p class="history-section-text">
+            Foi um ponto essencial de abastecimento na Route 66 durante décadas.
+          </p>
+        </div>
+      </ul>
+    </div>
+
+    <!-- PERNOITA -->
+    <div class="section">
+      <div class="section-title">Pernoita</div>
+      <ul>
+        <li class="list-item-row">
+          <b>Route 66 Motel – Barstow</b>
+          <button class="history-btn" data-target="barstow">ℹ️</button>
+        </li>
+        <div class="history-box" id="barstow">
+          <div class="history-section-title">CIDADE</div>
+          <p class="history-section-text">
+            Barstow é uma das cidades mais importantes da Route 66 na Califórnia.
+          </p>
+
+          <div class="history-separator"></div>
+
+          <div class="history-section-title">LOCAL</div>
+          <p class="history-section-text">
+            Aqui encontra-se o Route 66 Mother Road Museum.
+          </p>
+        </div>
+      </ul>
+    </div>
+
+    <!-- JANTAR -->
+    <div class="section">
+      <div class="section-title">Jantar</div>
+      <ul>
+        <li class="list-item-row">
+          <b>Idle Spurs Steakhouse</b>
+          <button class="history-btn" data-target="idlespurs">ℹ️</button>
+        </li>
+        <div class="history-box" id="idlespurs">
+          <div class="history-section-title">RESTAURANTE</div>
+          <p class="history-section-text">
+            Steakhouse tradicional com ambiente western e carnes grelhadas.
+          </p>
+        </div>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== DIA 5 ===================== -->
+<div class="content" id="dia5">
+  <div class="day">
+    <div class="day-title">
+      <h3>DIA 5</h3>
+      <span>BARSTOW → SANTA MONICA • 230 KM</span>
+    </div>
+
+    <!-- ROTA + BOTÃO 🧭 -->
+    <div class="section">
+      <div class="section-title route-title">
+        <span>Rota</span>
+        <button class="route-btn"
+          onclick="showRouteOptions(
+            'Barstow',
+            'Santa Monica Pier',
+            ['California Route 66 Museum Victorville']
+          )">🧭</button>
+      </div>
+
+      <ul>
+        <li class="list-item-row">
+          <b>Museu Route 66 – Victorville</b>
+          <button class="history-btn" data-target="victorville">ℹ️</button>
+        </li>
+        <div class="history-box" id="victorville">
+          <div class="history-section-title">LOCAL</div>
+          <p class="history-section-text">
+            Museu dedicado à história da Route 66 na Califórnia.
+          </p>
+
+          <div class="history-separator"></div>
+
+          <div class="history-section-title">CIDADE</div>
+          <p class="history-section-text">
+            Victorville foi um ponto de passagem essencial para viajantes rumo a Los Angeles.
+          </p>
+        </div>
+
+        <li class="list-item-row">
+          <b>Pier de Santa Monica</b>
+          <button class="history-btn" data-target="santamonica">ℹ️</button>
+        </li>
+        <div class="history-box" id="santamonica">
+          <div class="history-section-title">LOCAL</div>
+          <p class="history-section-text">
+            O Santa Monica Pier marca o fim simbólico da Route 66.
+          </p>
+
+          <div class="history-separator"></div>
+
+          <div class="history-section-title">CIDADE</div>
+          <p class="history-section-text">
+            Uma das cidades costeiras mais emblemáticas da Califórnia.
+          </p>
+        </div>
+
+        <li>Devolução da Harley em Los Angeles.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  TOQUE NO ÍCONE ℹ️ PARA VER DETALHES • TOQUE NO 🧭 PARA NAVEGAR
+</footer>
+
+<!-- ===================== PAINEL DE ESCOLHA DE NAVEGAÇÃO ===================== -->
+<div id="routeOptions" class="route-options">
+  <div style="text-align:center; margin-bottom:10px; color:#fff; letter-spacing:0.1em;">
+    Escolher Navegação
+  </div>
+
+  <button class="btn-google" onclick="openGoogleMaps()">Abrir no Google Maps</button>
+  <button class="btn-apple" onclick="openAppleMaps()">Abrir no Apple Maps</button>
+
+  <button style="margin-top:14px; background:none; color:#bbb;" onclick="closeRouteOptions()">
+    Fechar
+  </button>
+</div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+/* ------------------ TABS ------------------ */
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".content").forEach(c => c.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById(tab.dataset.tab).classList.add("active");
+  });
+});
+
+/* ------------------ INFO BOXES ------------------ */
+document.querySelectorAll(".history-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const targetBox = document.getElementById(btn.dataset.target);
+    document.querySelectorAll(".history-box").forEach(box => {
+      if (box !== targetBox) box.classList.remove("visible");
+    });
+    targetBox.classList.toggle("visible");
+  });
+});
+
+/* ------------------ NAVEGAÇÃO: PAINEL DE ESCOLHA ------------------ */
+let currentRoute = null;
+
+function showRouteOptions(origin, destination, waypoints = []) {
+  currentRoute = { origin, destination, waypoints };
+  document.getElementById("routeOptions").style.display = "block";
+}
+
+function closeRouteOptions() {
+  document.getElementById("routeOptions").style.display = "none";
+}
+
+/* ------------------ GOOGLE MAPS ------------------ */
+function openGoogleMaps() {
+  const { origin, destination, waypoints } = currentRoute;
+  const googleWaypoints = waypoints.join("|");
+
+  const url =
+    `https://www.google.com/maps/dir/?api=1` +
+    `&origin=${encodeURIComponent(origin)}` +
+    `&destination=${encodeURIComponent(destination)}` +
+    (waypoints.length ? `&waypoints=${googleWaypoints}` : "");
+
+  window.location.href = url;
+}
+
+/* ------------------ APPLE MAPS ------------------ */
+function openAppleMaps() {
+  const { origin, destination, waypoints } = currentRoute;
+
+  const appleWaypointString =
+    waypoints.length
+      ? waypoints.map(wp => `${wp} to:`).join(" ") + " " + destination
+      : destination;
+
+  const url =
+    `http://maps.apple.com/?saddr=${encodeURIComponent(origin)}` +
+    `&daddr=${encodeURIComponent(appleWaypointString)}`;
+
+  window.location.href = url;
+}
+</script>
+
+</body>
+</html>
